@@ -1,0 +1,9 @@
+In order to properly scale the amount of available maps and decrease the amount of effort managing these maps, it is important to write a tool that periodically checks for updates to the map services and will generate a new configuration based on that. This requires the possibility to override names, descriptions and availability of layers.
+
+In the long run, this database would also be used to allow other people to suggest new maps, automating the necessary checks as much as possible. It would be a form that allows non-technical users to go through validating and testing a map source themselves before submitting it. The first step should of course be to request a link to the licence of the source.
+
+Because not all maps are available in the WMS format and because the WMS format can sometimes be quite slow to query, it is important to also support XYZ or (W)TMS formats. Ideally, there'd be support for vector-based maps as well. But that will probably require more manual work, as I'm not aware of any standardized formats for this. Adding these new formats also requires the addition of more coordinate systems. This is a bit challenging, as adding Proj4js will have all kinds of other side effects.
+
+For some map types that are specific about objects that exist in Waze, it would be useful to provide a quick importing feature. I'm talking about things like house numbers, road closures and places. This would probably require writing a conversion function for each map separately, though.
+
+The current querying system could probably be moved to the side panel instead. There's no need to manage the other maps while you're looking at the results of a query. With the new menu layout, users can still go back and forth between editing an entity and the script output. Just to be safe, it might be worth making it an option.
